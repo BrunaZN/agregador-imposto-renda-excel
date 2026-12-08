@@ -80,7 +80,7 @@ Na coluna A de cada aba há um menu lateral com a marca **DECLARA FÁCIL** e bot
 | NOTAS | `#NOTAS!C1` |
 | PRÓXIMO -> / <- ANTERIOR | avança ou volta uma aba no fluxo |
 
-Também há um ícone com link externo para o perfil da autora.
+Também há um ícone `</>` com link externo para o meu perfil no GitHub.
 
 > **Como fazer:** Inserir > Formas, desenhar o botão, clicar com o botão direito > *Link* > *Colocar neste documento* e escolher a aba e a célula.
 
