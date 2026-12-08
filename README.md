@@ -1,4 +1,4 @@
-# 🦁 Lion App: Agregador de Dados para Imposto de Renda no Excel
+# 📄 Declara Fácil: Agregador de Dados para Imposto de Renda no Excel
 
 Projeto desenvolvido para o desafio da **DIO**. A proposta é uma ferramenta feita só com Excel que reúne, em um único arquivo, as informações que a gente precisa ter em mãos na hora de declarar o Imposto de Renda: dados pessoais, informes bancários e entradas mensais de dinheiro.
 
@@ -71,7 +71,7 @@ Ao lado da tabela fica o **Resumo por categoria**, que soma sozinho quanto entro
 ## ⚙️ Recursos do Excel utilizados
 
 ### Menu de navegação com hiperlinks
-Na coluna A de cada aba há um menu lateral com a marca **LION APP** e botões feitos com formas (retângulos de cantos arredondados). Cada botão tem um hiperlink interno:
+Na coluna A de cada aba há um menu lateral com a marca **DECLARA FÁCIL** e botões feitos com formas (retângulos de cantos arredondados). Cada botão tem um hiperlink interno:
 
 | Botão | Destino |
 |-------|---------|
@@ -156,7 +156,12 @@ Linhas de grade e cabeçalhos de linha/coluna foram desativados (Exibir > desmar
 
 ## ✨ Melhorias que implementei
 
-Depois de concluir o projeto das aulas, acrescentei duas funcionalidades por conta própria.
+Depois de concluir o projeto das aulas, personalizei a ferramenta e acrescentei duas funcionalidades por conta própria.
+
+### Identidade visual própria
+- Nome **Declara Fácil**, com logo próprio (um documento com um check) no lugar da marca do modelo.
+- Paleta **verde-azulada**: troquei a cor de destaque do tema (`accent5`), que também colore a Tabela do Excel, e os tons dos títulos, botões e degradês do menu.
+- Valores de exemplo realistas na aba INFORMES.
 
 ### Validação do CPF pelos dígitos verificadores (`TITULAR!E7`)
 O CPF tem dois dígitos finais que são calculados a partir dos 9 primeiros. A fórmula refaz esse cálculo e compara com o que foi digitado:
