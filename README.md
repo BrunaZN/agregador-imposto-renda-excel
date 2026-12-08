@@ -38,6 +38,7 @@ Formulário com os campos pedidos na declaração:
 - Endereço (rua completa e abreviada) e CEP
 - Telefone, celular e e-mail
 - Três perguntas de **SIM / NÃO**: houve alterações desde a entrega anterior, cônjuge é dependente, é residente no exterior
+- **Validação automática do CPF** ao lado do campo: mostra "✔ CPF válido" ou "✖ CPF inválido" (veja [Melhorias que implementei](#-melhorias-que-implementei))
 
 ![Aba TITULAR](images/01-titular.png)
 
@@ -60,6 +61,8 @@ No topo da aba aparece o **TOTAL**, calculado com:
 ### 3. Notas bancárias ou extrato de holerites (`NOTAS`)
 
 Uma **Tabela do Excel** (`Tabela1`) com as colunas **DATA**, **CATEGORIA** e **VALOR**, para lançar cada entrada de receita do ano. Por ser uma tabela formatada, ela já vem com filtro, linhas zebradas e cresce sozinha quando você adiciona um registro novo.
+
+Ao lado da tabela fica o **Resumo por categoria**, que soma sozinho quanto entrou de HOLERITE, CNPJ e FREELANCE e mostra o **total do ano**.
 
 ![Aba NOTAS](images/03-notas.png)
 
@@ -100,7 +103,7 @@ Os números são guardados "limpos" e a máscara é aplicada só na exibição. 
 
 | Campo | Código de formato | Resultado |
 |-------|-------------------|-----------|
-| CPF | `000"."000"."000"-"00` | `123.123.123-98` |
+| CPF | `000"."000"."000"-"00` | `123.123.123-87` |
 | CEP | `00000\-000` | `98765-432` |
 | Telefone | `"("00") "0000"-"0000` | `(11) 3171-3388` |
 | Celular | `"("00") "00000"-"0000` | `(11) 93171-3388` |
@@ -151,11 +154,41 @@ Linhas de grade e cabeçalhos de linha/coluna foram desativados (Exibir > desmar
 - **Proteção de planilha** combinada com células desbloqueadas guia o usuário pelos campos certos.
 - Guardar listas de apoio em uma **aba oculta** separa os dados da interface e facilita a manutenção. Para incluir um banco novo, basta editar a aba `TABELAS`.
 
+## ✨ Melhorias que implementei
+
+Depois de concluir o projeto das aulas, acrescentei duas funcionalidades por conta própria.
+
+### Validação do CPF pelos dígitos verificadores (`TITULAR!E7`)
+O CPF tem dois dígitos finais que são calculados a partir dos 9 primeiros. A fórmula refaz esse cálculo e compara com o que foi digitado:
+
+```excel
+=SE(D7="";"";SE(E(
+   TEXTO(D7;"00000000000")<>REPT(ESQUERDA(TEXTO(D7;"00000000000");1);11);
+   MOD(MOD(SOMARPRODUTO(--EXT.TEXTO(TEXTO(D7;"00000000000");{1;2;3;4;5;6;7;8;9};1);{10;9;8;7;6;5;4;3;2})*10;11);10)=--EXT.TEXTO(TEXTO(D7;"00000000000");10;1);
+   MOD(MOD(SOMARPRODUTO(--EXT.TEXTO(TEXTO(D7;"00000000000");{1;2;3;4;5;6;7;8;9;10};1);{11;10;9;8;7;6;5;4;3;2})*10;11);10)=--EXT.TEXTO(TEXTO(D7;"00000000000");11;1));
+   "✔ CPF válido";"✖ CPF inválido"))
+```
+
+Como funciona:
+- `TEXTO(D7;"00000000000")` garante os 11 dígitos, inclusive zeros à esquerda.
+- `SOMARPRODUTO` multiplica cada dígito pelo seu peso (10 a 2 para o 1º verificador, 11 a 2 para o 2º).
+- `MOD(MOD(soma*10;11);10)` é a regra oficial do dígito verificador.
+- A comparação com `REPT` recusa CPFs com todos os dígitos iguais (ex.: 111.111.111-11), que passariam na conta mas são inválidos.
+
+Testei com CPFs válidos e inválidos, com dígitos repetidos e com números curtos.
+
+### Resumo por categoria na aba NOTAS (`NOTAS!G7:H12`)
+Um quadro que soma as entradas de cada categoria com `SOMASE` e mostra o total do ano:
+
+```excel
+=SOMASE($D$9:$D$35;G9;$E$9:$E$35)   ' total da categoria da linha
+=SOMA(H9:H11)                       ' total do ano
+```
+
 ## 🚀 Melhorias futuras
 
-- Validar o CPF com fórmula (dígitos verificadores)
 - Transformar a lista de bancos em uma Tabela, para a validação crescer sozinha
-- Somar as entradas da aba NOTAS por categoria e por mês
+- Somar as entradas também por mês
 - Trocar o campo de anexo por um hiperlink que abra o arquivo do informe
 - Criar uma aba de resumo com gráficos
 
